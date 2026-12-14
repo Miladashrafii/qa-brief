@@ -59,7 +59,7 @@ npm run desk -- --smoke
 
 Smoke is not a release run. Any in-scope check that did not run keeps the call off `ship`. Add `--headed` when you want to watch the browser.
 
-`ci/desk.yml` is that sequence for GitHub Actions. Put the file at `.github/workflows/desk.yml` and it runs on every push: unit checks, healthy `ship`, defective `hold`, a green retest that stays `conditional`, then `ship` after a person confirms.
+GitHub Actions runs that sequence on every push from `.github/workflows/desk.yml`: unit checks, healthy `ship`, defective `hold`, a green retest that stays `conditional`, then `ship` after a person confirms.
 
 ## The call
 
