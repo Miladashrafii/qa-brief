@@ -1,0 +1,60 @@
+name: desk
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+
+      - name: Healthy fixture
+        run: npm run desk
+        env:
+          DEFECTS: "0"
+          BUILD: healthy
+      - run: node src/expect-call.js ship
+
+      - name: Defective fixture
+        continue-on-error: true
+        run: npm run desk
+        env:
+          DEFECTS: "1"
+          BUILD: defective
+      - run: node src/expect-call.js hold
+
+      - name: Retest after the defects
+        continue-on-error: true
+        run: npm run desk
+        env:
+          DEFECTS: "0"
+          BUILD: retest
+      - run: node src/expect-call.js conditional
+
+      - name: A person confirms the stable retest
+        run: node src/close.js --ready
+
+      - name: Confirmed retest
+        run: npm run desk
+        env:
+          DEFECTS: "0"
+          BUILD: confirmed
+      - run: node src/expect-call.js ship
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-briefs
+          path: out/history

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lane desk</title>
+  <link rel="stylesheet" href="/desk.css">
+</head>
+<body>
+  <main>
+    <h1>Lane desk</h1>
+    <p class="lead">Book a lane for a return window.</p>
+    <section id="sign-in">
+      <h2>Sign in</h2>
+      <form id="sign-in-form" novalidate>
+        <label for="email">Work email</label>
+        <input id="email" name="email" type="email" autocomplete="username">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password">
+        <button type="submit">Sign in</button>
+        <p id="sign-in-error" role="alert" hidden></p>
+      </form>
+    </section>
+    <section id="board" hidden>
+      <h2>Board</h2>
+      <p id="who"></p>
+      <button type="button" id="sign-out">Sign out</button>
+      <form id="book-form" novalidate>
+        <label for="lane">Lane</label>
+        <select id="lane" name="lane">
+          <option value="">Choose</option>
+          <option value="A">A</option>
+          <option value="B">B</option>
+          <option value="C">C</option>
+        </select>
+        <label for="minutes">Minutes</label>
+        <select id="minutes" name="minutes">
+          <option value="">Choose</option>
+          <option value="15">15</option>
+          <option value="30">30</option>
+          <option value="60">60</option>
+          <option value="0">0</option>
+        </select>
+        <label for="note">Note</label>
+        <input id="note" name="note" maxlength="80" autocomplete="off" aria-describedby="note-hint">
+        <p id="note-hint">40 characters or fewer.</p>
+        <button type="submit">Book lane</button>
+        <p id="book-error" role="alert" hidden></p>
+      </form>
+      <p id="empty" hidden>No lanes are booked.</p>
+      <ul id="bookings"></ul>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

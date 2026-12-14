@@ -1,0 +1,23 @@
+{
+  "name": "qa-brief",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Release evidence desk for Playwright. Classifies failures, keeps defect records, and computes a call a person can defend.",
+  "license": "MIT",
+  "author": "Milad Ashrafi",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test ./test/",
+    "test:e2e": "playwright test",
+    "desk": "node src/desk.js",
+    "close": "node src/close.js",
+    "narrate": "node src/narrate.js",
+    "fixture": "node fixture/server.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0"
+  }
+}

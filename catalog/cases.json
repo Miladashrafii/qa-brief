@@ -1,0 +1,127 @@
+{
+  "product": "Lane desk",
+  "release": "fixture",
+  "cases": [
+    {
+      "id": "LD-AUTH-01",
+      "title": "A known lead reaches the board",
+      "requirement": "REQ-AUTH-SESSION",
+      "risk": "critical",
+      "releaseScope": true,
+      "automated": true,
+      "smoke": true,
+      "expected": "Signing in with the known email and password shows the board."
+    },
+    {
+      "id": "LD-AUTH-02",
+      "title": "An unknown email is rejected",
+      "requirement": "REQ-AUTH-UNKNOWN",
+      "risk": "major",
+      "releaseScope": true,
+      "automated": true,
+      "smoke": false,
+      "expected": "An unknown email is rejected and the board stays hidden."
+    },
+    {
+      "id": "LD-AUTH-03",
+      "title": "A blank password is rejected",
+      "requirement": "REQ-AUTH-PASSWORD",
+      "risk": "critical",
+      "releaseScope": true,
+      "automated": true,
+      "smoke": true,
+      "expected": "A blank password is rejected and the board stays hidden."
+    },
+    {
+      "id": "LD-AUTH-04",
+      "title": "A wrong password is rejected",
+      "requirement": "REQ-AUTH-MISMATCH",
+      "risk": "major",
+      "releaseScope": true,
+      "automated": true,
+      "smoke": false,
+      "expected": "A wrong password for the known email is rejected and the board stays hidden."
+    },
+    {
+      "id": "LD-BOOK-01",
+      "title": "A free lane can be booked",
+      "requirement": "REQ-BOOK-OPEN",
+      "risk": "critical",
+      "releaseScope": true,
+      "automated": true,
+      "smoke": true,
+      "expected": "A free lane can be booked for 60 minutes and appears once on the board."
+    },
+    {
+      "id": "LD-BOOK-02",
+      "title": "An open lane cannot be booked again",
+      "requirement": "REQ-BOOK-CONFLICT",
+      "risk": "critical",
+      "releaseScope": true,
+      "automated": true,
+      "smoke": true,
+      "expected": "Booking a lane that is already open is rejected and the board still shows one booking."
+    },
+    {
+      "id": "LD-BOOK-03",
+      "title": "A zero-minute window is rejected",
+      "requirement": "REQ-BOOK-DURATION",
+      "risk": "major",
+      "releaseScope": true,
+      "automated": true,
+      "smoke": false,
+      "expected": "A duration of 0 minutes is rejected and nothing is booked."
+    },
+    {
+      "id": "LD-BOOK-04",
+      "title": "A note over 40 characters is rejected",
+      "requirement": "REQ-BOOK-NOTE",
+      "risk": "minor",
+      "releaseScope": true,
+      "automated": true,
+      "smoke": false,
+      "expected": "A note longer than 40 characters is rejected and nothing is booked."
+    },
+    {
+      "id": "LD-BOOK-05",
+      "title": "Cancelling a booking frees the lane",
+      "requirement": "REQ-BOOK-CANCEL",
+      "risk": "critical",
+      "releaseScope": true,
+      "automated": true,
+      "smoke": true,
+      "expected": "Cancelling the only booking removes it from the board."
+    },
+    {
+      "id": "LD-BOOK-06",
+      "title": "A booking needs a lane",
+      "requirement": "REQ-BOOK-LANE",
+      "risk": "major",
+      "releaseScope": true,
+      "automated": true,
+      "smoke": false,
+      "expected": "Submitting without a lane is rejected and nothing is booked."
+    },
+    {
+      "id": "LD-SESS-01",
+      "title": "The board requires a session",
+      "requirement": "REQ-SESSION-GATE",
+      "risk": "critical",
+      "releaseScope": true,
+      "automated": true,
+      "smoke": true,
+      "expected": "The board is hidden until sign-in, and the board API refuses a caller with no session."
+    },
+    {
+      "id": "LD-KEY-01",
+      "title": "A keyboard-only user can book a lane",
+      "requirement": "REQ-ACCESS-KEYBOARD",
+      "risk": "major",
+      "releaseScope": false,
+      "automated": false,
+      "smoke": false,
+      "expected": "Every control on the booking path is reachable and operable without a pointer.",
+      "deferral": "Not in this release. Left in the catalog so the gap stays visible."
+    }
+  ]
+}
